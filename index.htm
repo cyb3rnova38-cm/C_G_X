@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGX | Master HTML & CSS (December Class 2025)</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'cgx-primary': '#00ADB5', // Teal/Cyan
+                        'cgx-dark': '#222831', // Dark background
+                        'cgx-accent': '#FFD369', // Yellow accent
+                        'cgx-light': '#EEEEEE', // Light background
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for professional polish */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #EEEEEE;
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, #00ADB5, #00C6FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(0, 173, 181, 0.7);
+            animation: pulse 2s infinite;
+        }
+        .glow-button:hover {
+            animation: none;
+            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.4);
+            transform: translateY(-2px);
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 173, 181, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 173, 181, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 173, 181, 0);
+            }
+        }
+        /* Hidden checkbox hack for mobile menu */
+        #menu-toggle:checked ~ nav {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="text-cgx-dark min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-cgx-dark bg-opacity-95 shadow-lg backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="https://cyb3rnova38-cm.github.io/CGX/" class="text-2xl font-extrabold tracking-tight text-cgx-accent">
+                CGX 
+            </a>
+            
+            <!-- Mobile Menu Button -->
+            <input type="checkbox" id="menu-toggle" class="hidden">
+            <label for="menu-toggle" class="lg:hidden text-cgx-primary text-3xl cursor-pointer">☰</label>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex flex-col lg:flex-row space-y-2 lg:space-y-0 lg:space-x-8 text-lg font-medium">
+                <a href="#hero" class="text-cgx-light hover:text-cgx-primary transition duration-300">Home</a>
+                <a href="#focus" class="text-cgx-light hover:text-cgx-primary transition duration-300">Class Focus</a>
+                <a href="#showcase" class="text-cgx-light hover:text-cgx-primary transition duration-300">Success</a>
+                <a href="#details" class="text-cgx-light hover:text-cgx-primary transition duration-300">Schedule</a>
+                <a href="#register" class="px-4 py-2 bg-cgx-accent text-cgx-dark rounded-full hover:bg-yellow-400 transition duration-300 font-bold">Enroll Now</a>
+            </nav>
+        </div>
+        <!-- Mobile Menu Display -->
+        <nav class="hidden flex-col lg:hidden w-full text-center py-2 bg-cgx-dark">
+            <a href="#hero" onclick="document.getElementById('menu-toggle').checked = false;" class="text-cgx-light block py-2 border-t border-gray-700 hover:bg-gray-700">Home</a>
+            <a href="#focus" onclick="document.getElementById('menu-toggle').checked = false;" class="text-cgx-light block py-2 border-t border-gray-700 hover:bg-gray-700">Class Focus</a>
+            <a href="#showcase" onclick="document.getElementById('menu-toggle').checked = false;" class="text-cgx-light block py-2 border-t border-gray-700 hover:bg-gray-700">Success</a>
+            <a href="#details" onclick="document.getElementById('menu-toggle').checked = false;" class="text-cgx-light block py-2 border-t border-gray-700 hover:bg-gray-700">Schedule</a>
+            <a href="#register" onclick="document.getElementById('menu-toggle').checked = false;" class="block py-3 bg-cgx-primary text-white font-bold hover:bg-cgx-primary/80">Enroll Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="bg-cgx-dark text-white pt-24 pb-32 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 relative">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4">
+                Become a <span class="text-cgx-accent">Front-End Wizard</span>
+            </h1>
+            <p class="text-2xl md:text-3xl font-light mb-8 text-cgx-light">
+                The definitive <span class="text-cgx-primary font-semibold">HTML & CSS</span> course by CGX.
+            </p>
+            <p class="text-xl mb-12 max-w-2xl mx-auto">
+                Launch your coding journey this **December 2025**. Build responsive, beautiful websites from scratch—no prior experience needed.
+            </p>
+
+            <a href="#register" class="glow-button inline-block px-10 py-4 bg-cgx-primary text-cgx-dark font-extrabold text-xl rounded-full uppercase tracking-wider shadow-lg hover:bg-cgx-primary/90 transition duration-300">
+                Start Coding: **December 2025**
+            </a>
+        </div>
+        <!-- Decorative element (simple dots for visual flair) -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: radial-gradient(#00ADB5 1px, transparent 1px); background-size: 20px 20px;"></div>
+    </section>
+
+    <!-- Class Focus Section -->
+    <section id="focus" class="py-20 bg-cgx-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16 text-cgx-dark">What You Will Master</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: HTML Structure -->
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-cgx-primary">
+                    <div class="text-4xl mb-4 text-cgx-primary">
+                        &#x1F4BB; <!-- Laptop Emoji -->
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-cgx-dark">Semantic HTML5</h3>
+                    <p class="text-gray-600">Learn the proper structure of web pages, accessibility best practices, and advanced tags for SEO optimization.</p>
+                </div>
+
+                <!-- Card 2: CSS Styling -->
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-cgx-accent">
+                    <div class="text-4xl mb-4 text-cgx-accent">
+                        &#x1F3A8; <!-- Palette Emoji -->
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-cgx-dark">Modern CSS Design</h3>
+                    <p class="text-gray-600">Deep dive into styling, typography, color theory, and using modern CSS features like custom properties (variables).</p>
+                </div>
+
+                <!-- Card 3: Layout & Responsiveness -->
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-cgx-primary">
+                    <div class="text-4xl mb-4 text-cgx-primary">
+                        &#x2728; <!-- Sparkle Emoji -->
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-cgx-dark">Flexbox & Grid Layouts</h3>
+                    <p class="text-gray-600">Master the essentials of professional layout design. Build complex, beautiful, and fully responsive interfaces.</p>
+                </div>
+                
+                <!-- Card 4: Projects -->
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-cgx-accent md:col-span-2 lg:col-span-1">
+                    <div class="text-4xl mb-4 text-cgx-accent">
+                        &#x1F4CA; <!-- Chart Emoji -->
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-cgx-dark">Portfolio Ready Projects</h3>
+                    <p class="text-gray-600">Apply your knowledge immediately by building 3 real-world projects to showcase on your professional portfolio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Showcase Section (New Feature) -->
+    <section id="showcase" class="py-20 bg-cgx-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6 text-cgx-primary">Our Graduates Build Real Things</h2>
+            <p class="text-xl mb-12 text-gray-400">See the quality of work our students create in just four weeks.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl hover:scale-[1.02] transition duration-300">
+                    <div class="text-5xl mb-3">&#x1F3E2;</div> <!-- Office Building Emoji -->
+                    <h3 class="text-2xl font-semibold mb-2 text-cgx-accent">Corporate Site Replica</h3>
+                    <p class="text-gray-400">A fully responsive, multi-page professional business website.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl hover:scale-[1.02] transition duration-300">
+                    <div class="text-5xl mb-3">&#x1F3C6;</div> <!-- Trophy Emoji -->
+                    <h3 class="text-2xl font-semibold mb-2 text-cgx-accent">E-Commerce Landing Page</h3>
+                    <p class="text-gray-400">Styled product listings and a complex CSS grid checkout page.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl hover:scale-[1.02] transition duration-300">
+                    <div class="text-5xl mb-3">&#x1F4AD;</div> <!-- Thought Bubble Emoji -->
+                    <h3 class="text-2xl font-semibold mb-2 text-cgx-accent">Modern Blog Template</h3>
+                    <p class="text-gray-400">Clean typography, elegant layouts, and perfect mobile readability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Details & Countdown Section -->
+    <section id="details" class="py-20 bg-cgx-dark text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6 text-cgx-accent">Class & Registration Details</h2>
+            <div class="flex flex-col md:flex-row justify-center space-y-8 md:space-y-0 md:space-x-12 mt-10">
+                
+                <div class="p-6 bg-gray-800 rounded-lg shadow-2xl w-full">
+                    <p class="text-lg uppercase text-cgx-primary font-semibold mb-2">Class Starts</p>
+                    <p class="text-5xl font-extrabold">Dec 04</p>
+                    <p class="text-xl mt-1">Evening Sessions (6 PM - 8 PM)</p>
+                </div>
+
+                <div class="p-6 bg-gray-800 rounded-lg shadow-2xl w-full">
+                    <p class="text-lg uppercase text-cgx-accent font-semibold mb-2">Registration Closes in</p>
+                    <div id="countdown" class="text-4xl font-extrabold text-cgx-accent">-- D : -- H : -- M : -- S</div>
+                    <p class="text-xl mt-1 text-gray-400">Limited to 25 Seats</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form (MODIFIED to Contact CTA) -->
+    <section id="register" class="py-20 bg-cgx-light">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-6 text-cgx-dark">Have Questions? Talk to an Expert.</h2>
+            <p class="text-center text-xl mb-12 text-gray-600">Contact us directly via call or WhatsApp to finalize your enrollment for the December 2025 class.</p>
+
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <!-- WhatsApp Contact Button -->
+                <a href="https://chat.whatsapp.com/IpWQYPpEA9qJkG99BBOY2w?mode=ems_copy_t" target="_blank" class="flex items-center justify-center py-4 px-8 bg-green-500 text-white font-bold text-lg rounded-xl shadow-lg hover:bg-green-600 transition duration-300 w-full sm:w-1/2">
+                    <span class="text-3xl mr-3">&#x1F4AC;</span> <!-- Chat Icon -->
+                    WhatsApp Us
+                </a>
+
+                <!-- Phone Call Button -->
+                <a href="tel:+2347050319910" class="flex items-center justify-center py-4 px-8 bg-cgx-accent text-cgx-dark font-bold text-lg rounded-xl shadow-lg hover:bg-yellow-400 transition duration-300 w-full sm:w-1/2">
+                    <span class="text-3xl mr-3">&#x260E;</span> <!-- Phone Icon -->
+                    Call Now
+                </a>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-8">Availability: Mon-Sat, 9 AM - 5 PM. (+2347050319910 )</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cgx-dark py-8 text-center text-gray-400">
+        <p class="text-lg font-bold mb-2">CGX { Coding and Graphics Xperts }</p>
+        <p class="text-sm">&copy; 2025. All Rights Reserved. | Master HTML and CSS.</p>
+    </footer>
+
+    <!-- JavaScript for Countdown Timer and Mobile Menu Toggle -->
+    <script>
+        // --- Mobile Menu Toggle Functionality ---
+        document.querySelector('label[for="menu-toggle"]').addEventListener('click', function() {
+            // This is primarily handled by the CSS :checked selector, but this ensures a clean state
+            const nav = document.querySelector('header nav:last-of-type');
+            if (nav.classList.contains('hidden')) {
+                 nav.classList.remove('hidden');
+            } else {
+                 nav.classList.add('hidden');
+            }
+        });
+
+        // --- Countdown Timer Functionality ---
+        function setCountdown() {
+            // Set the target date: December 4th, 2025 (as requested by user)
+            const targetDate = new Date(2025, 11, 4, 18, 0, 0); // Dec 4th, 2025 @ 6:00 PM
+            const countDownDate = targetDate.getTime(); 
+
+            // Update the count down every 1 second
+            const timerInterval = setInterval(function() {
+
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+                const countdownElement = document.getElementById("countdown");
+                
+                if (countdownElement) {
+                    // Time calculations for days, hours, minutes and seconds
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                        
+                    if (distance < 0) {
+                        // If the count down is over
+                        clearInterval(timerInterval);
+                        countdownElement.innerHTML = "CLASS IS LIVE! ENROLL NOW";
+                        countdownElement.classList.add('text-red-500');
+                    } else {
+                         // Output the result
+                        countdownElement.innerHTML = 
+                            `<span class="inline-block w-12">${days}</span>D : ` + 
+                            `<span class="inline-block w-12">${hours}</span>H : ` + 
+                            `<span class="inline-block w-12">${minutes}</span>M : ` + 
+                            `<span class="inline-block w-12">${seconds}</span>S`;
+                    }
+                }
+            }, 1000);
+        }
+
+        window.onload = setCountdown;
+    </script>
+</body>
+</html>
